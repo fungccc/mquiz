@@ -163,7 +163,7 @@
             color: #2c3e50; font-weight: 600; flex: 1;
         }
         /* 在深色模式下，確保分類文字可讀 */
-        [data-theme="dark"] .checkbox-label { color: #2c3e50; } 
+        [data-theme="dark"] .checkbox-label { color: var(--text); } 
 
         .checkbox-label input { accent-color: var(--fab-color); width: 18px; height: 18px; }
         .count-badge {
@@ -366,6 +366,19 @@
         <h1>Music Terms Ultimate</h1>
         <p class="subtitle">Full Version V8.4</p>
 
+        <button class="btn" style="background-color: #8e44ad;" onclick="startListenMode()">🎧 懶人聽書模式 (Auto Play)</button>
+        <hr style="border:0; border-top:1px solid var(--border); margin: 15px 0;">
+        <button class="btn" onclick="selectTime(300)">⏱️ 5 分鐘挑戰</button>
+        <button class="btn" onclick="selectTime(900)">⏱️ 15 分鐘挑戰</button>
+        <button class="btn btn-outline" onclick="selectTime(-1)">♾️ 不限時練習</button>
+
+        <div style="margin-top: 20px; font-size: 0.9rem; color: var(--text-sec);">
+            High Score (5m): <span id="home-best-5m" style="color:var(--primary)">0</span>
+        </div>
+    </div>
+
+    <div id="screen-settings" class="hidden">
+        <h2>Challenge Settings</h2>
         <div class="category-filter">
             <div class="filter-header">
                 <span class="filter-title">🎯 Select Categories (分類練習)</span>
@@ -374,24 +387,10 @@
                 </div>
             </div>
             <div class="category-list" id="category-checkboxes">
-                </div>
+            </div>
         </div>
+        <button class="btn btn-outline" style="margin-bottom:15px;" onclick="openImportModal()" id="data-manager-btn">📂 Data Manager</button>
 
-        <button class="btn" style="background-color: #8e44ad;" onclick="startListenMode()">🎧 懶人聽書模式 (Auto Play)</button>
-        <hr style="border:0; border-top:1px solid var(--border); margin: 15px 0;">
-        <button class="btn" onclick="selectTime(300)">⏱️ 5 分鐘挑戰</button>
-        <button class="btn" onclick="selectTime(900)">⏱️ 15 分鐘挑戰</button>
-        <button class="btn btn-outline" onclick="selectTime(-1)">♾️ 不限時練習</button>
-
-        <button class="btn btn-outline" style="margin-top:15px;" onclick="openImportModal()" id="data-manager-btn">📂 Data Manager</button>
-        
-        <div style="margin-top: 20px; font-size: 0.9rem; color: var(--text-sec);">
-            High Score (5m): <span id="home-best-5m" style="color:var(--primary)">0</span>
-        </div>
-    </div>
-
-    <div id="screen-settings" class="hidden">
-        <h2>Challenge Settings</h2>
         <div class="setting-row">
             <span style="font-weight:bold;">👂 Dictation Mode (聽力測驗)</span>
             <label class="switch">
@@ -699,10 +698,8 @@
         const fab = document.getElementById('fab-mistakes');
         if(id === 'screen-home') {
             fab.classList.remove('hidden');
-            document.getElementById('data-manager-btn').classList.remove('hidden');
         } else {
             fab.classList.add('hidden');
-            document.getElementById('data-manager-btn').classList.add('hidden');
         }
     }
 
